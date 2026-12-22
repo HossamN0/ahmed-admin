@@ -32,14 +32,14 @@ export const nav: NavGroup[] = [
     title: 'الناس والفلوس',
     items: [
       { to: '/users', label: 'أولياء الأمور والاشتراكات', icon: '👨‍👩‍👧', ready: true },
-      { to: '/plans', label: 'الخطط والأسعار', icon: '💳' },
+      { to: '/plans', label: 'الخطط والأسعار', icon: '💳', ready: true },
     ],
   },
   {
     title: 'إعدادات',
     items: [
-      { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅' },
-      { to: '/legal', label: 'الشروط والخصوصية', icon: '⚖️' },
+      { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅', ready: true },
+      { to: '/legal', label: 'الشروط والخصوصية', icon: '⚖️', ready: true },
       { to: '/log', label: 'سجل التعديلات', icon: '📜', ready: true },
     ],
   },

@@ -16,7 +16,7 @@ type Base = {
 }
 export type FieldDef = Base &
   (
-    | { type: 'text' | 'textarea' | 'number' | 'image' | 'tags' | 'bool' }
+    | { type: 'text' | 'textarea' | 'number' | 'image' | 'tags' | 'bool' | 'date' }
     | { type: 'select'; options: [string, string][]; numeric?: boolean }
     | { type: 'json'; template: Json; labels?: Record<string, string> }
   )
@@ -110,6 +110,13 @@ function Field({ f, value, onChange }: { f: FieldDef; value: unknown; onChange: 
         <textarea {...common} rows={4} value={str} onChange={(e) => text(e.target.value)} />
       ) : f.type === 'image' ? (
         <ImageInput common={common} value={str} onChange={text} />
+      ) : f.type === 'date' ? (
+        <div className="flex gap-2">
+          <input {...common} type="date" value={str} onChange={(e) => text(e.target.value)} />
+          <button type="button" onClick={() => text(new Date().toLocaleDateString('en-CA'))} className="shrink-0 rounded-full border border-white/20 px-4 text-sm font-bold">
+            النهارده
+          </button>
+        </div>
       ) : (
         <input {...common} value={str} onChange={(e) => text(e.target.value)} />
       )}

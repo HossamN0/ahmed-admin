@@ -73,7 +73,7 @@ const missing = (fields: FieldDef[], row: Row) =>
   fields.filter((f) => f.required && (!f.show || f.show(row)) && (row[f.k] == null || row[f.k] === '')).map((f) => f.label)
 
 // تعديل صف واحد: النموذج + الحفظ
-export function RecordEditor({ table, pk, row, fields, title, sitePath }: { table: string; pk: Pk; row: Row; fields: FieldDef[]; title: ReactNode; sitePath?: string }) {
+export function RecordEditor({ table, pk, row, fields, title, sitePath, normalize = (r) => r }: { table: string; pk: Pk; row: Row; fields: FieldDef[]; title: ReactNode; sitePath?: string; normalize?: (r: Row) => Row }) {
   const qc = useQueryClient()
   const [draft, setDraft] = useState<Row>(row)
   const [saved, setSaved] = useState(false)
@@ -101,7 +101,7 @@ export function RecordEditor({ table, pk, row, fields, title, sitePath }: { tabl
         </div>
       )}
       <div className="card p-5">
-        <RecordForm fields={fields} value={draft} onChange={setDraft} />
+        <RecordForm fields={fields} value={draft} onChange={(r) => setDraft(normalize(r))} />
       </div>
     </section>
   )
@@ -127,7 +127,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
 export function NewButton({ label, table, fields, base, prepare = (r) => r, onCreated }: { label: string; table: string; fields: FieldDef[]; base: Row; prepare?: (row: Row) => Row; onCreated: (row: Row) => void }) {
   const qc = useQueryClient()
   const [open, setOpen] = useState(false)
-  const init = () => ({ ...base, ...Object.fromEntries(fields.map((f) => [f.k, base[f.k] ?? (f.type === 'tags' ? [] : f.type === 'select' && f.required ? f.options[0][0] : f.type === 'bool' ? false : null)])) })
+  const init = () => ({ ...base, ...Object.fromEntries(fields.map((f) => [f.k, base[f.k] ?? (f.type === 'tags' ? [] : f.type === 'select' && f.required ? (f.options[0]?.[0] ?? null) : f.type === 'bool' ? false : null)])) })
   const [draft, setDraft] = useState<Row>(init)
   const add = useMutation({
     mutationFn: async () => {
