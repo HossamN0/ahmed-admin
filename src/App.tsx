@@ -18,6 +18,9 @@ import StoryTopic from './pages/stories/StoryTopic'
 import StoryPage from './pages/stories/StoryPage'
 import FunHome from './pages/fun/FunHome'
 import MediaPage from './pages/MediaPage'
+import UsersPage from './pages/users/UsersPage'
+import UserPage from './pages/users/UserPage'
+import LogPage from './pages/LogPage'
 import FunSection from './pages/fun/FunSection'
 import { ChallengePage, FunCategoryPage, FunItemPage } from './pages/fun/FunPages'
 
@@ -52,6 +55,9 @@ export default function App() {
           <Route path="stories/:topicId" element={<StoryTopic />} />
           <Route path="stories/:topicId/:id" element={<StoryPage />} />
           <Route path="media" element={<MediaPage />} />
+          <Route path="users" element={<UsersPage />} />
+          <Route path="users/:id" element={<UserPage />} />
+          <Route path="log" element={<LogPage />} />
           <Route path="fun" element={<FunHome />} />
           <Route path="fun/games/challenges/:id" element={<ChallengePage />} />
           <Route path="fun/:section" element={<FunSection />} />

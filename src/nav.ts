@@ -31,7 +31,7 @@ export const nav: NavGroup[] = [
   {
     title: 'الناس والفلوس',
     items: [
-      { to: '/users', label: 'أولياء الأمور', icon: '👨‍👩‍👧' },
+      { to: '/users', label: 'أولياء الأمور والاشتراكات', icon: '👨‍👩‍👧', ready: true },
       { to: '/plans', label: 'الخطط والأسعار', icon: '💳' },
     ],
   },
@@ -40,6 +40,7 @@ export const nav: NavGroup[] = [
     items: [
       { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅' },
       { to: '/legal', label: 'الشروط والخصوصية', icon: '⚖️' },
+      { to: '/log', label: 'سجل التعديلات', icon: '📜', ready: true },
     ],
   },
 ]

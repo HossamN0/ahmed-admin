@@ -76,7 +76,12 @@ function Dashboard({ s }: { s: Stats }) {
         </section>
 
         <section className="card p-5">
-          <h2 className="mb-3 text-xl font-extrabold">آخر المسجّلين</h2>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xl font-extrabold">آخر المسجّلين</h2>
+            <Link to="/users" className="text-sm font-bold text-gold-300 underline">
+              الكل ←
+            </Link>
+          </div>
           {s.recent_parents.length === 0 ? (
             <p className="text-lilac">لسه مفيش حد سجّل</p>
           ) : (
@@ -112,7 +117,7 @@ function Dashboard({ s }: { s: Stats }) {
           ))}
         </div>
         <p className="mt-4 text-sm text-white/60">
-          تعديل المحتوى هيبقى من الأقسام اللي في القايمة — كل قسم بيتفتح مع المراحل الجاية. <Link to="/texts" className="text-gold-300 underline">نصوص الصفحات</Link> أول واحد.
+          تعديل المحتوى من الأقسام اللي في القايمة، وكل تعديل بيتسجّل في <Link to="/log" className="text-gold-300 underline">سجل التعديلات</Link>.
         </p>
       </section>
     </div>
