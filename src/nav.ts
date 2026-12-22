@@ -21,9 +21,10 @@ export const nav: NavGroup[] = [
   {
     title: 'Fun',
     items: [
-      { to: '/songs', label: 'الأناشيد', icon: '🎵' },
-      { to: '/cartoons', label: 'الكرتون', icon: '📺' },
-      { to: '/games', label: 'الألعاب', icon: '🎮' },
+      { to: '/fun/songs', label: 'الأناشيد', icon: '🎵', ready: true },
+      { to: '/fun/cartoons', label: 'الكرتون', icon: '📺', ready: true },
+      { to: '/fun/games', label: 'الألعاب وتحدي اليوم', icon: '🎮', ready: true },
+      { to: '/fun', label: 'ترتيب أقسام Fun', icon: '🤩', ready: true },
     ],
   },
   { title: 'الملفات', items: [{ to: '/media', label: 'الصور والصوت', icon: '🖼️' }] },

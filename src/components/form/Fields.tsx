@@ -16,7 +16,7 @@ type Base = {
 export type FieldDef = Base &
   (
     | { type: 'text' | 'textarea' | 'number' | 'image' | 'tags' | 'bool' }
-    | { type: 'select'; options: [string, string][] }
+    | { type: 'select'; options: [string, string][]; numeric?: boolean }
     | { type: 'json'; template: Json; labels?: Record<string, string> }
   )
 
@@ -95,7 +95,7 @@ function Field({ f, value, onChange }: { f: FieldDef; value: unknown; onChange: 
     <div>
       <Label id={id} f={f} />
       {f.type === 'select' ? (
-        <select {...common} value={str} onChange={(e) => text(e.target.value)}>
+        <select {...common} value={str} onChange={(e) => (f.numeric ? onChange(e.target.value === '' ? null : Number(e.target.value)) : text(e.target.value))}>
           {!f.required && <option value="">— مفيش —</option>}
           {f.options.map(([v, l]) => (
             <option key={v} value={v}>

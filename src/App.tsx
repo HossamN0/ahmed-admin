@@ -16,6 +16,9 @@ import TopicContent from './pages/lessons/TopicContent'
 import { ActivityPage, ConceptPage, ItemPage, WordPage } from './pages/lessons/ChildPages'
 import StoryTopic from './pages/stories/StoryTopic'
 import StoryPage from './pages/stories/StoryPage'
+import FunHome from './pages/fun/FunHome'
+import FunSection from './pages/fun/FunSection'
+import { ChallengePage, FunCategoryPage, FunItemPage } from './pages/fun/FunPages'
 
 export default function App() {
   const { session, ready } = useSession()
@@ -47,6 +50,11 @@ export default function App() {
           <Route path="stories" element={<LessonsHome stories />} />
           <Route path="stories/:topicId" element={<StoryTopic />} />
           <Route path="stories/:topicId/:id" element={<StoryPage />} />
+          <Route path="fun" element={<FunHome />} />
+          <Route path="fun/games/challenges/:id" element={<ChallengePage />} />
+          <Route path="fun/:section" element={<FunSection />} />
+          <Route path="fun/:section/items/:id" element={<FunItemPage />} />
+          <Route path="fun/:section/categories/:slug" element={<FunCategoryPage />} />
           <Route path="*" element={<SoonPage />} />
         </Route>
       </Routes>

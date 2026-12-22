@@ -157,7 +157,10 @@ function Field({ name, value, onChange }: { name: string; value: string | number
         <textarea {...common} rows={3} onChange={(e) => onChange(e.target.value)} />
       ) : (
         // الخانة الفاضية اللي كانت null بترجع null (يعني "مش ظاهر" في الموقع)
-        <input {...common} onChange={(e) => onChange(e.target.value === '' && (value === null || name.endsWith('email')) ? null : e.target.value)} />
+        <div className="flex items-center gap-2">
+          {/^#[0-9a-f]{6}$/i.test(text) && <input type="color" value={text} onChange={(e) => onChange(e.target.value)} aria-label="اختار اللون" className="h-10 w-10 shrink-0 cursor-pointer rounded-lg bg-transparent" />}
+          <input {...common} onChange={(e) => onChange(e.target.value === '' && (value === null || name.endsWith('email')) ? null : e.target.value)} />
+        </div>
       )}
       {hint && <p className="mt-1 text-xs text-gold-200/80">💡 {hint}</p>}
     </div>

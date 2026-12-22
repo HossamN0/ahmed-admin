@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import RecordForm, { type FieldDef } from './form/Fields'
-import { deleteRow, insertRow, reorder, slugOk, updateRow, type Id, type Row } from '../lib/db'
+import { deleteRow, insertRow, keyOf, reorder, slugOk, updateRow, type Key, type Pk, type Row } from '../lib/db'
 import { ErrorBox } from './ui'
 
 const SITE = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
@@ -46,9 +46,9 @@ export function useUnsavedWarning(dirty: boolean) {
   }, [dirty])
 }
 
-export function SaveBar({ title, dirty, pending, saved, onRevert, onSave, extra }: { title: ReactNode; dirty: boolean; pending: boolean; saved: boolean; onRevert: () => void; onSave: () => void; extra?: ReactNode }) {
+export function SaveBar({ title, dirty, pending, saved, onRevert, onSave, extra, sticky = true }: { title: ReactNode; dirty: boolean; pending: boolean; saved: boolean; onRevert: () => void; onSave: () => void; extra?: ReactNode; sticky?: boolean }) {
   return (
-    <div className="card sticky top-[3.25rem] z-10 mb-4 flex flex-wrap items-center justify-between gap-3 p-3 md:top-2">
+    <div className={`card ${sticky ? 'sticky top-[3.25rem] z-10 md:top-2' : ''} mb-4 flex flex-wrap items-center justify-between gap-3 p-3`}>
       <h2 className="text-xl font-extrabold">{title}</h2>
       <div className="flex flex-wrap items-center gap-2">
         {extra}
@@ -73,7 +73,7 @@ const missing = (fields: FieldDef[], row: Row) =>
   fields.filter((f) => f.required && (!f.show || f.show(row)) && (row[f.k] == null || row[f.k] === '')).map((f) => f.label)
 
 // تعديل صف واحد: النموذج + الحفظ
-export function RecordEditor({ table, pk, row, fields, title, sitePath }: { table: string; pk: string; row: Row; fields: FieldDef[]; title: ReactNode; sitePath?: string }) {
+export function RecordEditor({ table, pk, row, fields, title, sitePath }: { table: string; pk: Pk; row: Row; fields: FieldDef[]; title: ReactNode; sitePath?: string }) {
   const qc = useQueryClient()
   const [draft, setDraft] = useState<Row>(row)
   const [saved, setSaved] = useState(false)
@@ -84,7 +84,7 @@ export function RecordEditor({ table, pk, row, fields, title, sitePath }: { tabl
       const empty = missing(fields, draft)
       if (empty.length) throw new Error('لازم تملا: ' + empty.join('، '))
       const patch = Object.fromEntries(fields.filter((f) => !f.readOnly && JSON.stringify(draft[f.k]) !== JSON.stringify(row[f.k])).map((f) => [f.k, draft[f.k]]))
-      await updateRow(table, pk, row[pk] as Id, patch)
+      await updateRow(table, pk, row, patch)
     },
     onSuccess: async () => {
       await qc.invalidateQueries()
@@ -185,7 +185,7 @@ export function NewButton({ label, table, fields, base, prepare = (r) => r, onCr
 }
 
 // مسح بتأكيد: لازم يكتب اسم العنصر
-export function DeleteZone({ table, pk, id, name, warning, onDeleted }: { table: string; pk: string; id: Id; name: string; warning: string; onDeleted: () => void }) {
+export function DeleteZone({ table, pk, id, name, warning, onDeleted }: { table: string; pk: Pk; id: Key; name: string; warning: string; onDeleted: () => void }) {
   const qc = useQueryClient()
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState('')
@@ -231,7 +231,7 @@ export function DeleteZone({ table, pk, id, name, warning, onDeleted }: { table:
 }
 
 // قايمة عناصر بتترتب بالأسهم، والترتيب بيتحفظ على طول
-export function SortList({ table, pk, rows, render, empty = 'لسه مفيش حاجة هنا' }: { table: string; pk: string; rows: Row[]; render: (row: Row) => ReactNode; empty?: string }) {
+export function SortList({ table, pk, rows, render, empty = 'لسه مفيش حاجة هنا' }: { table: string; pk: Pk; rows: Row[]; render: (row: Row) => ReactNode; empty?: string }) {
   const qc = useQueryClient()
   const [local, setLocal] = useState<Row[] | null>(null)
   const list = local ?? rows
@@ -255,7 +255,7 @@ export function SortList({ table, pk, rows, render, empty = 'لسه مفيش ح�
       {save.error && <ErrorBox message={save.error.message} />}
       <ol className="space-y-2">
         {list.map((r, i) => (
-          <li key={String(r[pk])} className="card flex items-center gap-3 p-2 pe-3">
+          <li key={keyOf(pk, r)} className="card flex items-center gap-3 p-2 pe-3">
             <div className="flex flex-col">
               <button type="button" className={b} disabled={i === 0 || save.isPending} onClick={() => move(i, -1)} aria-label="لفوق" title="لفوق">
                 ▲
