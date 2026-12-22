@@ -7,18 +7,18 @@ import type { FieldDef } from '../../components/form/Fields'
 import { ErrorBox, Loading } from '../../components/ui'
 
 // الموضوع + القسم بتاعه (لمسار الصفحة واللينكات)
-export function useTopic() {
+export function useTopic(section: 'lessons' | 'stories' = 'lessons') {
   const { topicId } = useParams()
-  const q = useRow('topics', 'id', Number(topicId), 'id, slug, title, layout, item_kind, vocab, category_slug, categories(title)')
+  const q = useRow('topics', 'id', Number(topicId), 'id, slug, title, layout, item_kind, vocab, story_filters, category_slug, categories(title)')
   const t = q.data
   const cat = (t?.categories as { title?: string } | undefined)?.title ?? ''
   return {
     q,
     t,
     id: Number(topicId),
-    base: `/lessons/${topicId}`,
+    base: `/${section}/${topicId}`,
     site: t ? `/learn/${t.category_slug}/${t.slug}` : '',
-    crumbs: t ? ([['الدروس والأسئلة', '/lessons'], [`${cat} • ${t.title}`, `/lessons/${topicId}`]] as [string, string?][]) : [],
+    crumbs: t ? ([[section === 'lessons' ? 'الدروس والأسئلة' : 'القصص', `/${section}`], [`${cat} • ${t.title}`, `/${section}/${topicId}`]] as [string, string?][]) : [],
   }
 }
 

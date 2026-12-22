@@ -15,7 +15,7 @@ export const nav: NavGroup[] = [
     title: 'التعلّم',
     items: [
       { to: '/lessons', label: 'الدروس والأسئلة', icon: '🧩', ready: true },
-      { to: '/stories', label: 'القصص', icon: '📖' },
+      { to: '/stories', label: 'القصص', icon: '📖', ready: true },
     ],
   },
   {
