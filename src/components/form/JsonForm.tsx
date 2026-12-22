@@ -1,6 +1,6 @@
 // نموذج بيتعمل لوحده من أي بيانات JSON: نصوص، أرقام، صح/غلط، قوايم، ومجموعات
 import { useId } from 'react'
-import { hintOf, labelOf, sortKeys } from './labels'
+import { enums, hintOf, labelOf, sortKeys } from './labels'
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json }
 const isObj = (v: Json): v is { [k: string]: Json } => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -21,7 +21,7 @@ function ObjectNode({ name, value, onChange, depth }: { name: string; value: { [
   ))
   if (depth === 0) return <div className="space-y-4">{fields}</div>
   // عنصر جوه قايمة: الخانات على طول من غير إطار تاني
-  if (/^\d+$/.test(name)) return <div className="space-y-3">{fields}</div>
+  if (/^\d+$/.test(name)) return <div className="grid gap-3 sm:grid-cols-2">{fields}</div>
   return (
     <fieldset className="rounded-2xl border border-gold-400/25 bg-night-950/40 p-4">
       {name && <legend className="px-2 text-base font-extrabold text-gold-200">{labelOf(name)}</legend>}
@@ -103,8 +103,25 @@ function Field({ name, value, onChange }: { name: string; value: string | number
       </label>
     )
   const text = value === null ? '' : String(value)
+  const opts = enums[name]
+  if (opts && typeof value === 'string')
+    return (
+      <div>
+        <label htmlFor={id} className="mb-1 block text-sm font-bold text-lilac">
+          {label}
+        </label>
+        <select id={id} className="input" value={value} onChange={(e) => onChange(e.target.value)}>
+          {!opts.some(([v]) => v === value) && <option value={value}>{value || '—'}</option>}
+          {opts.map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </div>
+    )
   const hint = typeof value === 'number' ? undefined : hintOf(name, text)
-  const ltr = name === 'to' || name === 'key' || name === 'color' || name.endsWith('_more') || name.endsWith('email')
+  const ltr = name === 'to' || name === 'id' || name.endsWith('image') || name === 'key' || name === 'color' || name.endsWith('_more') || name.endsWith('email')
   const long = text.length > 60
   const common = {
     id,

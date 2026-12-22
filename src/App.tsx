@@ -7,6 +7,10 @@ import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import SoonPage from './pages/SoonPage'
 import TextsPage from './pages/TextsPage'
+import CategoriesPage from './pages/CategoriesPage'
+import CategoryPage from './pages/CategoryPage'
+import TopicPage from './pages/TopicPage'
+import LessonCardPage from './pages/LessonCardPage'
 
 export default function App() {
   const { session, ready } = useSession()
@@ -25,6 +29,10 @@ export default function App() {
           <Route index element={<DashboardPage />} />
           <Route path="texts" element={<TextsPage />} />
           <Route path="texts/:key" element={<TextsPage />} />
+          <Route path="categories" element={<CategoriesPage />} />
+          <Route path="categories/:slug" element={<CategoryPage />} />
+          <Route path="categories/:slug/topics/:id" element={<TopicPage />} />
+          <Route path="categories/:slug/lessons/:id" element={<LessonCardPage />} />
           <Route path="*" element={<SoonPage />} />
         </Route>
       </Routes>

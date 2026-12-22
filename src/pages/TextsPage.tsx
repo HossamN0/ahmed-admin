@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import JsonForm, { type Json } from '../components/form/JsonForm'
 import { ErrorBox, Loading, PageHeader } from '../components/ui'
-
-const SITE = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
+import { SaveBar, SiteLink, useUnsavedWarning } from '../components/Editor'
 
 // كل مجموعة نصوص = صفحة في الموقع
 const blocks: Record<string, { name: string; icon: string; page?: string }> = {
@@ -83,13 +82,7 @@ function Editor({ row }: { row: Row }) {
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(row.value), [draft, row.value])
   const meta = blocks[row.key]
 
-  // تحذير لو قفل الصفحة من غير ما يحفظ
-  useEffect(() => {
-    if (!dirty) return
-    const h = (e: BeforeUnloadEvent) => e.preventDefault()
-    window.addEventListener('beforeunload', h)
-    return () => window.removeEventListener('beforeunload', h)
-  }, [dirty])
+  useUnsavedWarning(dirty)
 
   const save = useMutation({
     mutationFn: async () => {
@@ -106,26 +99,15 @@ function Editor({ row }: { row: Row }) {
 
   return (
     <section className="min-w-0">
-      <div className="card sticky top-[3.25rem] z-10 mb-4 flex flex-wrap items-center justify-between gap-3 p-3 md:top-2">
-        <h2 className="text-xl font-extrabold">
-          {meta?.icon} {meta?.name ?? row.key}
-        </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          {SITE && meta?.page && (
-            <a href={SITE + meta.page} target="_blank" rel="noreferrer" className="rounded-full px-3 py-1.5 text-sm font-bold text-gold-200 hover:bg-white/5">
-              ↗ شوفها في الموقع
-            </a>
-          )}
-          {saved && <span role="status" className="font-bold text-emerald-300">✓ اتحفظ</span>}
-          {dirty && !save.isPending && <span className="text-sm font-bold text-gold-300">فيه تعديلات مش محفوظة</span>}
-          <button type="button" disabled={!dirty || save.isPending} onClick={() => setDraft(row.value)} className="rounded-full border border-white/20 px-4 py-1.5 font-bold disabled:opacity-40">
-            تراجع
-          </button>
-          <button type="button" disabled={!dirty || save.isPending} onClick={() => save.mutate()} className="btn-gold rounded-full px-6 py-1.5 font-extrabold disabled:opacity-40">
-            {save.isPending ? 'بيحفظ…' : 'حفظ'}
-          </button>
-        </div>
-      </div>
+      <SaveBar
+        title={`${meta?.icon ?? ''} ${meta?.name ?? row.key}`}
+        dirty={dirty}
+        pending={save.isPending}
+        saved={saved}
+        onRevert={() => setDraft(row.value)}
+        onSave={() => save.mutate()}
+        extra={<SiteLink path={meta?.page} />}
+      />
       {save.error && (
         <div className="mb-4">
           <ErrorBox message={save.error.message} />

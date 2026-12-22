@@ -101,3 +101,47 @@ export function hintOf(key: string, value: string) {
   if (key === 'to' || key.endsWith('_more')) return 'مسار جوه الموقع، بيبدأ بـ /'
   return undefined
 }
+
+// خانات قيمها محددة: بتظهر كاختيار بدل كتابة
+export const enums: Record<string, [string, string][]> = {
+  state: [
+    ['done', '✅ خلصت'],
+    ['current', '⭐ الحالية'],
+    ['locked', '🔒 مقفولة'],
+    ['todo', '⏳ لسه'],
+  ],
+  reward: [
+    ['chest', 'صندوق كنز'],
+    ['trophy', 'كاس'],
+  ],
+  mode: [
+    ['sections', 'أقسام'],
+    ['chips', 'أزرار فوق'],
+    ['dialog', 'محادثة'],
+  ],
+}
+Object.assign(labels, {
+  steps: 'الخطوات',
+  state: 'الحالة',
+  reward: 'شكل الجايزة',
+  reward_image: 'صورة الجايزة',
+  stars: 'جملة النجوم',
+  colored: 'الجزء الملوّن',
+  rest: 'باقي الجملة',
+  en: 'بالإنجليزي',
+  groups: 'المجموعات',
+  counter: 'اسم العدّاد',
+  mode: 'طريقة العرض',
+  id: 'المفتاح (حروف إنجليزي)',
+  value: 'قيمة الحلقة',
+  question: 'سؤال الحلقة',
+  activity: 'النشاط',
+  next: 'التالي',
+  done: 'خلصت',
+  showAll: 'عرض الكل',
+  solved: 'اتحلّت',
+  progress: 'جملة التقدّم',
+  search: 'خانة البحث',
+  people: 'الأشخاص',
+  words: 'الكلمات',
+})
