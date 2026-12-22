@@ -6,6 +6,7 @@ import { supabaseConfigured } from './lib/supabase'
 import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import SoonPage from './pages/SoonPage'
+import TextsPage from './pages/TextsPage'
 
 export default function App() {
   const { session, ready } = useSession()
@@ -22,6 +23,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout email={session.user.email} />}>
           <Route index element={<DashboardPage />} />
+          <Route path="texts" element={<TextsPage />} />
+          <Route path="texts/:key" element={<TextsPage />} />
           <Route path="*" element={<SoonPage />} />
         </Route>
       </Routes>

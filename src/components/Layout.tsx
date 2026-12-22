@@ -39,7 +39,7 @@ export default function Layout({ email }: { email?: string }) {
                 <NavLink
                   key={it.to}
                   to={it.to}
-                  end
+                  end={it.to === '/'}
                   className={({ isActive }) =>
                     `flex items-center gap-2 rounded-xl px-3 py-2 font-bold transition ${
                       isActive ? 'btn-gold' : it.ready ? 'text-gold-100 hover:bg-white/5' : 'text-white/40 hover:bg-white/5'
