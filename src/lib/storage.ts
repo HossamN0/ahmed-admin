@@ -57,7 +57,7 @@ export async function uploadFile(bucket: Bucket, folder: string, file: File, ove
   }
   if (body.size > (bucket === 'media' ? 10 : 20) * 1024 * 1024) throw new Error(`"${file.name}" حجمه كبير أوي`)
   const path = (folder ? folder + '/' : '') + safeName(file.name, ext)
-  const { error } = await supabase.storage.from(bucket).upload(path, body, { upsert: overwrite, contentType: bucket === 'media' ? 'image/webp' : 'audio/mpeg', cacheControl: '31536000' })
+  const { error } = await supabase.storage.from(bucket).upload(path, body, { upsert: overwrite, contentType: bucket === 'media' ? 'image/webp' : 'audio/mpeg', cacheControl: '3600' })
   if (error) throw new Error(/exists|Duplicate/i.test(error.message) ? `فيه ملف بنفس الاسم "${path}". غيّر اسم الملف أو علّم على "استبدال"` : error.message)
   return path
 }

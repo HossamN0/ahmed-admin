@@ -9,6 +9,7 @@ export const nav: NavGroup[] = [
     items: [
       { to: '/texts', label: 'نصوص الصفحات', icon: '📝', ready: true },
       { to: '/categories', label: 'الأقسام والمواضيع', icon: '🗂️', ready: true },
+      { to: '/cards', label: 'الكروت المختارة', icon: '🃏', ready: true },
     ],
   },
   {

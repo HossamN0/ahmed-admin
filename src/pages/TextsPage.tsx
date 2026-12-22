@@ -7,7 +7,7 @@ import { ErrorBox, Loading, PageHeader } from '../components/ui'
 import { SaveBar, SiteLink, useUnsavedWarning } from '../components/Editor'
 
 // كل مجموعة نصوص = صفحة في الموقع
-const blocks: Record<string, { name: string; icon: string; page?: string }> = {
+const blocks: Record<string, { name: string; icon: string; page?: string; labels?: Record<string, string> }> = {
   home: { name: 'الصفحة الرئيسية', icon: '🏠', page: '/' },
   learn: { name: 'صفحة Learn', icon: '🎓', page: '/learn' },
   fun: { name: 'صفحة Fun', icon: '🤩', page: '/fun' },
@@ -18,6 +18,7 @@ const blocks: Record<string, { name: string; icon: string; page?: string }> = {
   auth: { name: 'الدخول والتسجيل', icon: '🔐', page: '/login' },
   account: { name: 'حسابي', icon: '👤', page: '/account' },
   legal: { name: 'الشروط والخصوصية (الكلام الثابت)', icon: '⚖️', page: '/terms' },
+  nav: { name: 'القايمة اللي فوق والشريط اللي تحت', icon: '🧭', page: '/', labels: { header: 'لينكات القايمة اللي فوق', bottom: 'أزرار الشريط اللي تحت (موبايل)', register: 'زرار "سجّل الآن"', back: 'زرار الرجوع', account: 'لينك حسابي', logout: 'زرار الخروج' } },
 }
 
 type Row = { key: string; value: Json }
@@ -113,7 +114,7 @@ function Editor({ row }: { row: Row }) {
           <ErrorBox message={save.error.message} />
         </div>
       )}
-      <JsonForm value={draft} onChange={setDraft} />
+      <JsonForm value={draft} onChange={setDraft} labels={meta?.labels} />
     </section>
   )
 }

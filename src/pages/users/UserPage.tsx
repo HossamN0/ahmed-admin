@@ -6,6 +6,7 @@ import { useRows } from '../../lib/db'
 import { Crumbs } from '../../components/Editor'
 import { Badge, ErrorBox, Loading, ar, dateAr } from '../../components/ui'
 import { states, type State } from './UsersPage'
+import { useSession } from '../../lib/auth'
 
 const SITE = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
 
@@ -96,6 +97,7 @@ export default function UserPage() {
           )}
         </Card>
       </div>
+      <AdminRole u={u} />
       <Danger u={u} />
     </>
   )
@@ -311,6 +313,33 @@ function Danger({ u }: { u: Detail }) {
           <ErrorBox message={del.error.message} />
         </div>
       )}
+    </div>
+  )
+}
+
+function AdminRole({ u }: { u: Detail }) {
+  const qc = useQueryClient()
+  const me = useSession().session?.user.id
+  const set = useMutation({
+    mutationFn: (on: boolean) => rpc('admin_set_admin', { p_id: u.id, p_on: on }),
+    onSuccess: () => qc.invalidateQueries(),
+  })
+  if (me === u.id) return null
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-sky-400/30 bg-sky-500/5 p-4">
+      <div className="min-w-0 flex-1">
+        <h3 className="font-extrabold text-sky-200">🛡️ صلاحية الأدمن</h3>
+        <p className="text-sm text-sky-100/80">{u.is_admin ? 'الحساب ده أدمن: يقدر يدخل اللوحة ويعدّل كل حاجة.' : 'لو خليته أدمن هيقدر يدخل اللوحة ويعدّل كل حاجة في الموقع.'}</p>
+      </div>
+      <button
+        type="button"
+        disabled={set.isPending}
+        onClick={() => confirm(u.is_admin ? 'تشيل صلاحية الأدمن من الحساب ده؟' : `تخلّي ${u.email} أدمن؟ هيقدر يعدّل كل حاجة.`) && set.mutate(!u.is_admin)}
+        className={`rounded-full px-5 py-2 font-bold disabled:opacity-50 ${u.is_admin ? 'border border-rose-400/60 text-rose-200' : 'bg-sky-500/80 text-white'}`}
+      >
+        {u.is_admin ? 'شيل صلاحية الأدمن' : 'خليه أدمن'}
+      </button>
+      {set.error && <div className="w-full"><ErrorBox message={set.error.message} /></div>}
     </div>
   )
 }

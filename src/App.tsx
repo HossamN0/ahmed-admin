@@ -24,6 +24,7 @@ import LogPage from './pages/LogPage'
 import PlansPage, { PlanPage } from './pages/settings/PlansPage'
 import RewardsPage, { BadgePage, LevelPage } from './pages/settings/RewardsPage'
 import LegalPage from './pages/settings/LegalPage'
+import CardsPage, { CardPage } from './pages/settings/CardsPage'
 import FunSection from './pages/fun/FunSection'
 import { ChallengePage, FunCategoryPage, FunItemPage } from './pages/fun/FunPages'
 
@@ -67,6 +68,8 @@ export default function App() {
           <Route path="rewards/badges/:slug" element={<BadgePage />} />
           <Route path="rewards/levels/:rank" element={<LevelPage />} />
           <Route path="legal" element={<LegalPage />} />
+          <Route path="cards" element={<CardsPage />} />
+          <Route path="cards/:id" element={<CardPage />} />
           <Route path="fun" element={<FunHome />} />
           <Route path="fun/games/challenges/:id" element={<ChallengePage />} />
           <Route path="fun/:section" element={<FunSection />} />

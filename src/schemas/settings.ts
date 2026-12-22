@@ -59,3 +59,18 @@ export const legalFields: FieldDef[] = [
   { k: 'updated_on', label: 'آخر تحديث', type: 'date', required: true, hint: 'بيظهر للزوار. غيّره لما تعدّل حاجة مهمة' },
   { k: 'sections', label: 'البنود', type: 'json', template: [{ title: '', body: '' }], labels: { title: 'عنوان البند', body: 'نص البند' } },
 ]
+
+// كروت "أحدث المحتوى" في الرئيسية و"دروس مختارة" في Learn
+export const cardSections: Record<string, { name: string; icon: string; page: string }> = {
+  home_latest: { name: 'أحدث المحتوى (الرئيسية)', icon: '🏠', page: '/' },
+  learn_featured: { name: 'دروس مختارة (Learn)', icon: '🎓', page: '/learn' },
+}
+export const cardFields: FieldDef[] = [
+  { k: 'id', label: 'الاسم المختصر', type: 'text', ltr: true, readOnly: true },
+  { k: 'title', label: 'العنوان', type: 'text', required: true },
+  { k: 'thumbnail', label: 'الصورة', type: 'image', required: true },
+  { k: 'link', label: 'بيفتح فين', type: 'text', ltr: true, hint: 'مسار جوه الموقع، بيبدأ بـ / (زي /learn/math/numbers)' },
+  { k: 'duration', label: 'المدة', type: 'text', hint: 'زي ٠٥:٢٤. سيبها فاضية لو مش عايزها تظهر' },
+  { k: 'tags', label: 'الوسوم', type: 'tags', hint: 'كلمات صغيرة تحت العنوان، زي: رياضيات' },
+]
+export const newCardFields: FieldDef[] = [{ ...cardFields[0], readOnly: false, required: true, hint: 'حروف إنجليزي صغيرة وشَرطة' }, ...cardFields.slice(1, 4)]

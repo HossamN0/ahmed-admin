@@ -8,7 +8,7 @@ const tables: Record<string, string> = {
   fun_sections: 'أقسام Fun', fun_categories: 'تصنيفات Fun', fun_items: 'عناصر Fun', fun_media: 'صوت الأناشيد', fun_episodes: 'حلقات الكرتون',
   fun_episode_scenes: 'مشاهد الحلقات', fun_games: 'إعدادات الألعاب', game_challenges: 'تحدي اليوم', topic_concepts: 'كروت الشرح',
   topic_activities: 'الدروس التفاعلية', topic_activity_content: 'أسئلة الدروس', topic_words: 'الكلمات', levels: 'المستويات', badges: 'الأوسمة',
-  legal_pages: 'الشروط والخصوصية', profiles: 'بيانات ولي أمر', subscriptions: 'اشتراك', 'auth.users': 'حساب ولي أمر',
+  legal_pages: 'الشروط والخصوصية', profiles: 'بيانات ولي أمر', subscriptions: 'اشتراك', 'auth.users': 'حساب ولي أمر', admins: 'صلاحية أدمن',
 }
 const actions: Record<string, [string, string]> = { insert: ['أضاف', 'text-emerald-300'], update: ['عدّل', 'text-sky-300'], delete: ['مسح', 'text-rose-300'] }
 
