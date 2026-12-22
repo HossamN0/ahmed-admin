@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/baloo-bhaijaan-2";
+
+/* نفس ألوان فانوس */
+@theme {
+  --font-sans: "Baloo Bhaijaan 2 Variable", system-ui, sans-serif;
+  --color-night-950: #070b2e;
+  --color-night-900: #0b1242;
+  --color-night-800: #121a5c;
+  --color-night-700: #1b2577;
+  --color-gold-100: #fff6d6;
+  --color-gold-200: #ffe9a3;
+  --color-gold-300: #ffd95c;
+  --color-gold-400: #ffc928;
+  --color-gold-500: #f5b301;
+  --color-gold-600: #d48f00;
+  --color-lilac: #c9b8ff;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-night-950);
+  color: white;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, var(--color-gold-300), var(--color-gold-500));
+  color: var(--color-night-900);
+  box-shadow: 0 0 14px rgb(255 201 40 / .35), inset 0 2px 0 rgb(255 255 255 / .5);
+}
+.card {
+  background: rgb(11 18 66 / .8);
+  border: 1px solid rgb(255 201 40 / .3);
+  border-radius: 1.25rem;
+}
+.input {
+  width: 100%;
+  border-radius: .9rem;
+  border: 1.5px solid rgb(255 201 40 / .35);
+  background: rgb(7 11 46 / .7);
+  padding: .65rem 1rem;
+  font-size: 1.05rem;
+  color: white;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus { border-color: var(--color-gold-400); box-shadow: 0 0 0 3px rgb(255 201 40 / .2); }
+.mascot-img {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
+}

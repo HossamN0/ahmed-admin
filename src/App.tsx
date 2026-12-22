@@ -1,0 +1,30 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import { ErrorBox, Loading } from './components/ui'
+import { useIsAdmin, useSession } from './lib/auth'
+import { supabaseConfigured } from './lib/supabase'
+import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
+import SoonPage from './pages/SoonPage'
+
+export default function App() {
+  const { session, ready } = useSession()
+  const admin = useIsAdmin(session?.user.id)
+
+  if (!supabaseConfigured) return <p className="p-8 text-center text-xl">ناقص ملف .env.local (شوف README)</p>
+  if (!ready || (session && admin.isLoading)) return <Loading label="لحظة…" />
+  if (!session) return <LoginPage />
+  if (admin.error) return <div className="p-8"><ErrorBox message="مقدرناش نتأكد من صلاحيات الحساب" onRetry={() => admin.refetch()} /></div>
+  if (!admin.data) return <LoginPage notAdmin />
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout email={session.user.email} />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="*" element={<SoonPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}

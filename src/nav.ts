@@ -1,0 +1,44 @@
+// أقسام لوحة التحكم — ready = اتعمل، غير كده بيظهر "قريبًا"
+export type NavItem = { to: string; label: string; icon: string; ready?: boolean }
+export type NavGroup = { title: string; items: NavItem[] }
+
+export const nav: NavGroup[] = [
+  { title: 'عام', items: [{ to: '/', label: 'الرئيسية', icon: '📊', ready: true }] },
+  {
+    title: 'الموقع',
+    items: [
+      { to: '/texts', label: 'نصوص الصفحات', icon: '📝' },
+      { to: '/categories', label: 'الأقسام والمواضيع', icon: '🗂️' },
+    ],
+  },
+  {
+    title: 'التعلّم',
+    items: [
+      { to: '/lessons', label: 'الدروس والأسئلة', icon: '🧩' },
+      { to: '/stories', label: 'القصص', icon: '📖' },
+    ],
+  },
+  {
+    title: 'Fun',
+    items: [
+      { to: '/songs', label: 'الأناشيد', icon: '🎵' },
+      { to: '/cartoons', label: 'الكرتون', icon: '📺' },
+      { to: '/games', label: 'الألعاب', icon: '🎮' },
+    ],
+  },
+  { title: 'الملفات', items: [{ to: '/media', label: 'الصور والصوت', icon: '🖼️' }] },
+  {
+    title: 'الناس والفلوس',
+    items: [
+      { to: '/users', label: 'أولياء الأمور', icon: '👨‍👩‍👧' },
+      { to: '/plans', label: 'الخطط والأسعار', icon: '💳' },
+    ],
+  },
+  {
+    title: 'إعدادات',
+    items: [
+      { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅' },
+      { to: '/legal', label: 'الشروط والخصوصية', icon: '⚖️' },
+    ],
+  },
+]
