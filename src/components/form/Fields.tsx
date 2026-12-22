@@ -1,6 +1,7 @@
 // نموذج لأي صف في جدول: كل خانة ليها نوع (نص، صورة، اختيار، قايمة...) واسم عربي
 import { useId, useState } from 'react'
 import { mediaUrl } from '../../lib/supabase'
+import { MediaPicker } from '../MediaBrowser'
 import type { Row } from '../../lib/db'
 import JsonForm, { type Json } from './JsonForm'
 
@@ -108,14 +109,11 @@ function Field({ f, value, onChange }: { f: FieldDef; value: unknown; onChange: 
       ) : f.type === 'textarea' ? (
         <textarea {...common} rows={4} value={str} onChange={(e) => text(e.target.value)} />
       ) : f.type === 'image' ? (
-        <div className="flex items-center gap-3">
-          <Thumb path={str} />
-          <input {...common} dir="ltr" value={str} onChange={(e) => text(e.target.value)} placeholder="learn/picture.webp" />
-        </div>
+        <ImageInput common={common} value={str} onChange={text} />
       ) : (
         <input {...common} value={str} onChange={(e) => text(e.target.value)} />
       )}
-      <Hint>{f.hint ?? (f.type === 'image' ? 'مسار الصورة في الملفات. رفع الصور هييجي في قسم "الصور والصوت"' : undefined)}</Hint>
+      <Hint>{f.hint}</Hint>
     </div>
   )
 }
@@ -171,6 +169,22 @@ function TagsField({ id, f, value, onChange }: { id: string; f: FieldDef; value:
         />
       </div>
       <Hint>{f.hint}</Hint>
+    </div>
+  )
+}
+
+function ImageInput({ common, value, onChange }: { common: Record<string, unknown>; value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="flex items-center gap-3">
+      <button type="button" onClick={() => setOpen(true)} title="اختار أو ارفع صورة" aria-label="اختار أو ارفع صورة" className="shrink-0 rounded-xl hover:ring-2 hover:ring-gold-400">
+        <Thumb path={value} />
+      </button>
+      <input {...common} dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="learn/picture.webp" />
+      <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-full border border-gold-400/60 px-3 py-2 text-sm font-bold text-gold-200 hover:bg-gold-400/10">
+        🖼️ اختار
+      </button>
+      {open && <MediaPicker bucket="media" current={value} onPick={onChange} onClose={() => setOpen(false)} />}
     </div>
   )
 }

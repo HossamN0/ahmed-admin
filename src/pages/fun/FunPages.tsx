@@ -6,6 +6,7 @@ import { Crumbs, DeleteZone, RecordEditor, SaveBar, useUnsavedWarning } from '..
 import JsonForm, { type Json } from '../../components/form/JsonForm'
 import { ScenesEditor } from '../../components/StoryParts'
 import { ErrorBox, Loading } from '../../components/ui'
+import { MediaPicker } from '../../components/MediaBrowser'
 import { challengeFields, funCategoryFields, funItemFields, gameHints, gameKinds, gameLabels, gameTemplates, sectionNames } from '../../schemas/fun'
 
 const sitePath = (section: string, slug: unknown) => (section === 'songs' ? '/fun/songs' : `/fun/${section}/${slug}`)
@@ -129,8 +130,8 @@ function SongMedia({ id }: { id: string }) {
             <label htmlFor="song-path" className="mb-1 block text-sm font-bold text-lilac">
               اسم ملف الصوت (في مخزن الأناشيد)
             </label>
-            <input id="song-path" dir="ltr" className="input" value={v.path} onChange={(e) => set({ ...v, path: e.target.value })} placeholder="my-song.mp3" />
-            <p className="mt-1 text-xs text-gold-200/80">💡 الملف بيتسمع للمشتركين بس (إلا لو الأنشودة مجانية). رفع الملفات هييجي في قسم "الصور والصوت".</p>
+            <SongPath value={v.path} onChange={(p) => set({ ...v, path: p })} />
+            <p className="mt-1 text-xs text-gold-200/80">💡 الملف بيتسمع للمشتركين بس (إلا لو الأنشودة مجانية).</p>
           </div>
           <JsonForm value={v.lyrics as unknown as Json} onChange={(l) => set({ ...v, lyrics: l as unknown as Media['lyrics'] })} labels={{ '': 'الكلمات', t: 'بيظهر عند الثانية', line: 'السطر' }} />
           {!v.lyrics.length && (
@@ -260,5 +261,18 @@ function Game({ id }: { id: string }) {
         </div>
       )}
     </ContentBox>
+  )
+}
+
+function SongPath({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="flex items-center gap-2">
+      <input id="song-path" dir="ltr" className="input" value={value} onChange={(e) => onChange(e.target.value)} placeholder="my-song.mp3" />
+      <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-full border border-gold-400/60 px-3 py-2 text-sm font-bold text-gold-200 hover:bg-gold-400/10">
+        🎵 اختار / ارفع
+      </button>
+      {open && <MediaPicker bucket="songs" current={value} onPick={onChange} onClose={() => setOpen(false)} />}
+    </div>
   )
 }

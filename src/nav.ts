@@ -27,7 +27,7 @@ export const nav: NavGroup[] = [
       { to: '/fun', label: 'ترتيب أقسام Fun', icon: '🤩', ready: true },
     ],
   },
-  { title: 'الملفات', items: [{ to: '/media', label: 'الصور والصوت', icon: '🖼️' }] },
+  { title: 'الملفات', items: [{ to: '/media', label: 'الصور والصوت', icon: '🖼️', ready: true }] },
   {
     title: 'الناس والفلوس',
     items: [
