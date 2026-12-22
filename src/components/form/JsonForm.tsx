@@ -1,12 +1,23 @@
 // نموذج بيتعمل لوحده من أي بيانات JSON: نصوص، أرقام، صح/غلط، قوايم، ومجموعات
-import { useId } from 'react'
-import { enums, hintOf, labelOf, sortKeys } from './labels'
+import { createContext, useContext, useId } from 'react'
+import { enums, hintOf, labelOf as baseLabel, sortKeys } from './labels'
+
+// أسماء خاصة بنموذج معيّن (بتغلب على الأسماء العامة)
+const Labels = createContext<Record<string, string>>({})
+const useLabel = () => {
+  const own = useContext(Labels)
+  return (k: string) => own[k] ?? baseLabel(k)
+}
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json }
 const isObj = (v: Json): v is { [k: string]: Json } => !!v && typeof v === 'object' && !Array.isArray(v)
 
-export default function JsonForm({ value, onChange }: { value: Json; onChange: (v: Json) => void }) {
-  return <Node name="" value={value} onChange={onChange} depth={0} />
+export default function JsonForm({ value, onChange, labels = {} }: { value: Json; onChange: (v: Json) => void; labels?: Record<string, string> }) {
+  return (
+    <Labels.Provider value={labels}>
+      <Node name="" value={value} onChange={onChange} depth={0} />
+    </Labels.Provider>
+  )
 }
 
 function Node({ name, value, onChange, depth }: { name: string; value: Json; onChange: (v: Json) => void; depth: number }) {
@@ -16,6 +27,7 @@ function Node({ name, value, onChange, depth }: { name: string; value: Json; onC
 }
 
 function ObjectNode({ name, value, onChange, depth }: { name: string; value: { [k: string]: Json }; onChange: (v: Json) => void; depth: number }) {
+  const labelOf = useLabel()
   const fields = sortKeys(Object.keys(value)).map((k) => (
     <Node key={k} name={k} value={value[k]} depth={depth + 1} onChange={(v) => onChange({ ...value, [k]: v })} />
   ))
@@ -40,6 +52,7 @@ function blank(sample: Json | undefined): Json {
 }
 
 function ArrayNode({ name, value, onChange, depth }: { name: string; value: Json[]; onChange: (v: Json) => void; depth: number }) {
+  const labelOf = useLabel()
   const set = (i: number, v: Json) => onChange(value.map((x, j) => (j === i ? v : x)))
   const move = (i: number, d: number) => {
     const a = [...value]
@@ -93,6 +106,7 @@ function ItemTools({ i, n, move, remove }: { i: number; n: number; move: (i: num
 }
 
 function Field({ name, value, onChange }: { name: string; value: string | number | boolean | null; onChange: (v: Json) => void }) {
+  const labelOf = useLabel()
   const id = useId()
   const label = name && !/^\d+$/.test(name) ? labelOf(name) : null
   if (typeof value === 'boolean')

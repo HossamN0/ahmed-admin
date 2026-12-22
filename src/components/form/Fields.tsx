@@ -17,7 +17,7 @@ export type FieldDef = Base &
   (
     | { type: 'text' | 'textarea' | 'number' | 'image' | 'tags' | 'bool' }
     | { type: 'select'; options: [string, string][] }
-    | { type: 'json'; template: Json }
+    | { type: 'json'; template: Json; labels?: Record<string, string> }
   )
 
 export default function RecordForm({ fields, value, onChange }: { fields: FieldDef[]; value: Row; onChange: (v: Row) => void }) {
@@ -35,7 +35,7 @@ export default function RecordForm({ fields, value, onChange }: { fields: FieldD
 function Label({ id, f }: { id: string; f: FieldDef }) {
   return (
     <label htmlFor={id} className="mb-1 block text-sm font-bold text-lilac">
-      {f.label} {f.required && <span className="text-rose-300">*</span>}
+      {f.label} {f.required && <span aria-hidden className="text-rose-300">*</span>}
     </label>
   )
 }
@@ -80,7 +80,7 @@ function Field({ f, value, onChange }: { f: FieldDef; value: unknown; onChange: 
                 </button>
               )}
             </div>
-            <JsonForm value={v} onChange={onChange} />
+            <JsonForm value={v} onChange={onChange} labels={f.labels} />
           </div>
         )}
         <Hint>{f.hint}</Hint>

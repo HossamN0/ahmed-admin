@@ -11,6 +11,9 @@ import CategoriesPage from './pages/CategoriesPage'
 import CategoryPage from './pages/CategoryPage'
 import TopicPage from './pages/TopicPage'
 import LessonCardPage from './pages/LessonCardPage'
+import LessonsHome from './pages/lessons/LessonsHome'
+import TopicContent from './pages/lessons/TopicContent'
+import { ActivityPage, ConceptPage, ItemPage, WordPage } from './pages/lessons/ChildPages'
 
 export default function App() {
   const { session, ready } = useSession()
@@ -33,6 +36,12 @@ export default function App() {
           <Route path="categories/:slug" element={<CategoryPage />} />
           <Route path="categories/:slug/topics/:id" element={<TopicPage />} />
           <Route path="categories/:slug/lessons/:id" element={<LessonCardPage />} />
+          <Route path="lessons" element={<LessonsHome />} />
+          <Route path="lessons/:topicId" element={<TopicContent />} />
+          <Route path="lessons/:topicId/items/:id" element={<ItemPage />} />
+          <Route path="lessons/:topicId/concepts/:id" element={<ConceptPage />} />
+          <Route path="lessons/:topicId/activities/:id" element={<ActivityPage />} />
+          <Route path="lessons/:topicId/words/:id" element={<WordPage />} />
           <Route path="*" element={<SoonPage />} />
         </Route>
       </Routes>
