@@ -43,6 +43,7 @@ export const nav: NavGroup[] = [
     title: 'إعدادات',
     items: [
       { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅', ready: true },
+      { to: '/shop', label: 'متجر النجوم والسلسلة', icon: '🧸', ready: true },
       { to: '/legal', label: 'الشروط والخصوصية والاسترداد', icon: '⚖️', ready: true },
       { to: '/log', label: 'سجل التعديلات', icon: '📜', ready: true },
     ],

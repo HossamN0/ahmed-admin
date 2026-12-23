@@ -13,6 +13,7 @@ const blocks: Record<string, { name: string; icon: string; page?: string; labels
   fun: { name: 'صفحة Fun', icon: '🤩', page: '/fun' },
   activities: { name: 'الأنشطة', icon: '🧩', page: '/activities' },
   stars: { name: 'نجومي', icon: '⭐', page: '/stars' },
+  rewards: { name: 'أوضة فانوس والسلسلة والشهادات', icon: '🧸', page: '/room', labels: { kinds: 'أسماء أقسام المتجر', kind_icons: 'أيقونات أقسام المتجر', errors: 'رسايل الأخطاء' } },
   search: { name: 'البحث', icon: '🔍', page: '/search' },
   subscribe: { name: 'الاشتراك والدفع', icon: '💳', page: '/subscribe' },
   auth: { name: 'الدخول والتسجيل', icon: '🔐', page: '/login' },
