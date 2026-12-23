@@ -15,6 +15,8 @@ const blocks: Record<string, { name: string; icon: string; page?: string; labels
   stars: { name: 'نجومي', icon: '⭐', page: '/stars' },
   parents: { name: 'صفحة أولياء الأمور', icon: '💛', page: '/parents', labels: { trust: 'شريط الثقة', why: 'ليه فانوس', steps: 'الخطوات', parent_points: 'نقط متابعة ولي الأمر', faq: 'الأسئلة' } },
   invite: { name: 'ادعي صاحبك', icon: '🎁', page: '/parent/invite', labels: { how: 'خطوات الدعوة' } },
+  seo: { name: 'عناوين الصفحات والمعاينة (جوجل وواتساب)', icon: '🔎', page: '/', labels: { pages: 'عنوان ووصف كل صفحة (حسب اللينك)' } },
+  pwa: { name: 'تثبيت التطبيق ورسالة النت', icon: '📲', page: '/parents', labels: { ios_steps: 'خطوات التثبيت على الآيفون' } },
   share: { name: 'رسايل المشاركة (واتساب)', icon: '💬', page: '/parents' },
   rewards: { name: 'أوضة فانوس والسلسلة والشهادات', icon: '🧸', page: '/room', labels: { kinds: 'أسماء أقسام المتجر', kind_icons: 'أيقونات أقسام المتجر', errors: 'رسايل الأخطاء' } },
   search: { name: 'البحث', icon: '🔍', page: '/search' },
