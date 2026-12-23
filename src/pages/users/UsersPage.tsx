@@ -12,13 +12,14 @@ export const states: Record<State, { label: string; tone: 'green' | 'blue' | 'go
   expired: { label: 'منتهي', tone: 'red' },
   none: { label: 'مجاني', tone: 'gray' },
 }
-type Parent = { id: string; email: string; parent_name: string | null; phone: string | null; created_at: string; last_sign_in_at: string | null; state: State; plan: string | null; current_period_end: string | null; stars: number; is_admin: boolean }
-type Page = { total: number; counts: Partial<Record<State, number>> | null; rows: Parent[] }
+type Parent = { id: string; email: string; parent_name: string | null; account_type: 'parent' | 'nursery'; org_name: string; kids: number; phone: string | null; created_at: string; last_sign_in_at: string | null; state: State; plan: string | null; current_period_end: string | null; stars: number; is_admin: boolean }
+type Page = { total: number; counts: Partial<Record<State, number>> | null; types: Partial<Record<'parent' | 'nursery', number>> | null; rows: Parent[] }
 const PAGE = 30
 
 export default function UsersPage() {
   const [sp, setSp] = useSearchParams()
   const status = (sp.get('s') ?? 'all') as State | 'all'
+  const type = sp.get('t') ?? 'all'
   const [text, setText] = useState(sp.get('q') ?? '')
   const q = sp.get('q') ?? ''
   // البحث بيستنى نص ثانية بعد آخر حرف
@@ -27,10 +28,10 @@ export default function UsersPage() {
     return () => clearTimeout(t)
   }, [text, q, setSp])
   const list = useInfiniteQuery({
-    queryKey: ['parents', q, status],
+    queryKey: ['parents', q, status, type],
     initialPageParam: 0,
     queryFn: async ({ pageParam }) => {
-      const { data, error } = await supabase.rpc('admin_parents', { p_q: q, p_status: status, p_limit: PAGE, p_offset: pageParam })
+      const { data, error } = await supabase.rpc('admin_parents', { p_q: q, p_status: status, p_limit: PAGE, p_offset: pageParam, p_type: type })
       if (error) throw new Error(error.message)
       return data as unknown as Page
     },
@@ -42,8 +43,28 @@ export default function UsersPage() {
   const all = Object.values(counts).reduce((a, b) => a + (b ?? 0), 0)
   return (
     <>
-      <PageHeader title="👨‍👩‍👧 أولياء الأمور" desc="كل الحسابات المسجّلة. دوّر بالإيميل أو الاسم أو الموبايل، وادخل على أي حساب تظبط اشتراكه." />
-      <input className="input mb-3" type="search" placeholder="🔍 دوّر بالإيميل أو الاسم أو الموبايل" value={text} onChange={(e) => setText(e.target.value)} aria-label="بحث" />
+      <PageHeader
+        title={type === 'nursery' ? '🏫 الحضانات' : '👨‍👩‍👧 الحسابات والأطفال'}
+        desc="كل الحسابات المسجّلة. دوّر بالإيميل أو الاسم أو اسم الحضانة، وادخل على أي حساب تشوف أطفاله وتظبط اشتراكه وحدّه."
+      />
+      <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="نوع الحساب">
+        {[
+          ['all', 'كل الحسابات', (first?.types?.parent ?? 0) + (first?.types?.nursery ?? 0)],
+          ['parent', '👨‍👩‍👧 أولياء أمور', first?.types?.parent ?? 0],
+          ['nursery', '🏫 حضانات', first?.types?.nursery ?? 0],
+        ].map(([k, l, n]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={type === k}
+            onClick={() => setSp((p) => (k === 'all' ? p.delete('t') : p.set('t', String(k)), p.delete('s'), p), { replace: true })}
+            className={`rounded-xl px-4 py-2 font-extrabold ${type === k ? 'bg-gold-400/25 text-gold-100 ring-1 ring-gold-400' : 'bg-white/5 hover:bg-white/10'}`}
+          >
+            {l} <span className="opacity-70">({ar(Number(n))})</span>
+          </button>
+        ))}
+      </div>
+      <input className="input mb-3" type="search" placeholder="🔍 دوّر بالإيميل أو الاسم أو الموبايل أو اسم الحضانة" value={text} onChange={(e) => setText(e.target.value)} aria-label="بحث" />
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="الحالة">
         {(['all', ...Object.keys(states)] as (State | 'all')[]).map((k) => (
           <button
@@ -73,7 +94,7 @@ export default function UsersPage() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold-400/15 text-lg font-extrabold text-gold-200">{(r.parent_name || r.email || '?').trim()[0]}</span>
                   <div className="min-w-0 flex-1">
                     <div className="font-extrabold">
-                      {r.parent_name || 'من غير اسم'} {r.is_admin && <Badge tone="blue">أدمن</Badge>}
+                      {r.account_type === 'nursery' ? `🏫 ${r.org_name || 'حضانة'}` : r.parent_name || 'من غير اسم'} {r.is_admin && <Badge tone="blue">أدمن</Badge>}
                     </div>
                     <div className="truncate text-sm text-lilac" dir="ltr">
                       {r.email}
@@ -81,7 +102,9 @@ export default function UsersPage() {
                     </div>
                   </div>
                   <div className="text-end text-xs text-lilac">
-                    <div>⭐ {ar(r.stars)}</div>
+                    <div>
+                      {r.account_type === 'nursery' ? '🎒' : '🧒'} {ar(r.kids)} • ⭐ {ar(r.stars)}
+                    </div>
                     <div>سجّل {dateAr(r.created_at)}</div>
                   </div>
                   <Badge tone={states[r.state].tone}>{states[r.state].label}</Badge>

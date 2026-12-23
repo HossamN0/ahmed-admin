@@ -29,6 +29,61 @@ const contentLabels: { key: keyof Stats['content']; label: string; icon: string 
   { key: 'games', label: 'ألعاب', icon: '🎮' },
 ]
 
+type Family = {
+  children: number
+  nurseries: number
+  students: number
+  classes: number
+  active_children_week: number
+  tickets_open: number
+  tickets_week: number
+  worksheets: number
+  prints_week: number
+  top_worksheets: { title: string; prints: number }[]
+}
+
+// الأطفال والحضانات والدعم وأوراق العمل
+function FamilyRow() {
+  const q = useQuery({
+    queryKey: ['admin-family-stats'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('admin_family_stats' as never)
+      if (error) throw new Error(error.message)
+      return data as unknown as Family
+    },
+  })
+  if (q.isLoading) return null
+  if (q.error) return <ErrorBox message={q.error.message} onRetry={() => q.refetch()} />
+  const f = q.data!
+  return (
+    <>
+      <section aria-label="الأطفال والحضانات" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat icon="🧒" label="أطفال في حسابات العيلة" value={f.children} note={`${ar(f.active_children_week)} طفل وطالب نشيط الأسبوع ده`} to="/users?t=parent" />
+        <Stat icon="🏫" label="حضانات" value={f.nurseries} note={`${ar(f.students)} طالب في ${ar(f.classes)} فصل`} to="/users?t=nursery" />
+        <Stat icon="💬" label="رسايل دعم مستنية رد" value={f.tickets_open} note={`${ar(f.tickets_week)} رسالة الأسبوع ده`} to="/support" alert={f.tickets_open > 0} />
+        <Stat icon="🖨️" label="ورقة اتطبعت الأسبوع ده" value={f.prints_week} note={`من ${ar(f.worksheets)} ورقة عمل`} to="/worksheets" />
+      </section>
+      {f.top_worksheets.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 text-xl font-extrabold">أكتر أوراق اتطبعت (آخر ٣٠ يوم)</h2>
+          <ol className="space-y-2">
+            {f.top_worksheets.map((w, i) => (
+              <li key={w.title} className="flex items-center gap-3">
+                <span className="w-6 text-center font-extrabold text-gold-300">{ar(i + 1)}</span>
+                <span className="w-40 truncate font-bold sm:w-56">{w.title}</span>
+                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-full rounded-full bg-gold-400" style={{ width: `${(w.prints / f.top_worksheets[0].prints) * 100}%` }} />
+                </span>
+                <span className="w-12 text-end text-sm text-lilac">{ar(w.prints)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </>
+  )
+}
+
 export default function DashboardPage() {
   const q = useQuery({
     queryKey: ['admin-stats'],
@@ -52,11 +107,12 @@ function Dashboard({ s }: { s: Stats }) {
   return (
     <div className="space-y-6">
       <section aria-label="أرقام سريعة" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon="👨‍👩‍👧" label="أولياء أمور مسجّلين" value={s.parents} note={`+${ar(s.parents_week)} الأسبوع ده`} />
+        <Stat icon="👨‍👩‍👧" label="حسابات مسجّلة" value={s.parents} note={`+${ar(s.parents_week)} الأسبوع ده`} />
         <Stat icon="👑" label="مشتركين" value={s.subscribers} note={`${ar(s.trials)} في التجربة المجانية`} />
         <Stat icon="🧒" label="أطفال اتعلّموا الأسبوع ده" value={s.active_kids_week} note={`${ar(s.guests)} زائر من غير حساب`} />
         <Stat icon="⭐" label="نجوم الأسبوع ده" value={s.stars_week} note={s.canceling ? `${ar(s.canceling)} اشتراك هيتلغي` : 'مفيش إلغاءات'} />
       </section>
+      <FamilyRow />
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section className="card p-5">
@@ -124,9 +180,9 @@ function Dashboard({ s }: { s: Stats }) {
   )
 }
 
-function Stat({ icon, label, value, note }: { icon: string; label: string; value: number; note: string }) {
-  return (
-    <div className="card p-4">
+function Stat({ icon, label, value, note, to, alert }: { icon: string; label: string; value: number; note: string; to?: string; alert?: boolean }) {
+  const body = (
+    <>
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-lilac">{label}</span>
         <span className="text-2xl" aria-hidden>
@@ -135,6 +191,14 @@ function Stat({ icon, label, value, note }: { icon: string; label: string; value
       </div>
       <div className="mt-1 text-4xl font-extrabold text-gold-300">{ar(value)}</div>
       <div className="text-xs text-white/60">{note}</div>
-    </div>
+    </>
+  )
+  const cls = `card block p-4 ${alert ? 'ring-2 ring-rose-400/70' : ''}`
+  return to ? (
+    <Link to={to} className={`${cls} transition hover:ring-1 hover:ring-gold-400/60`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
   )
 }

@@ -21,6 +21,8 @@ import MediaPage from './pages/MediaPage'
 import UsersPage from './pages/users/UsersPage'
 import UserPage from './pages/users/UserPage'
 import LogPage from './pages/LogPage'
+import WorksheetsPage, { WorksheetPage } from './pages/worksheets/WorksheetsPage'
+import TicketsPage from './pages/support/TicketsPage'
 import PlansPage, { PlanPage } from './pages/settings/PlansPage'
 import RewardsPage, { BadgePage, LevelPage } from './pages/settings/RewardsPage'
 import LegalPage from './pages/settings/LegalPage'
@@ -62,6 +64,9 @@ export default function App() {
           <Route path="users" element={<UsersPage />} />
           <Route path="users/:id" element={<UserPage />} />
           <Route path="log" element={<LogPage />} />
+          <Route path="worksheets" element={<WorksheetsPage />} />
+          <Route path="worksheets/:id" element={<WorksheetPage />} />
+          <Route path="support" element={<TicketsPage />} />
           <Route path="plans" element={<PlansPage />} />
           <Route path="plans/:slug" element={<PlanPage />} />
           <Route path="rewards" element={<RewardsPage />} />

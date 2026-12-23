@@ -7,11 +7,11 @@ import { Crumbs } from '../../components/Editor'
 import { Badge, ErrorBox, Loading, ar, dateAr } from '../../components/ui'
 import { states, type State } from './UsersPage'
 import { useSession } from '../../lib/auth'
+import { AccountCard, ChildrenCard, TicketsCard, type Family } from './FamilyCards'
 
 const SITE = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '')
 
-type Detail = {
-  id: string
+type Detail = Family & {
   email: string
   created_at: string
   last_sign_in_at: string | null
@@ -53,16 +53,18 @@ export default function UserPage() {
   const st = u.subscription?.state ?? 'none'
   return (
     <>
-      <Crumbs items={[['أولياء الأمور', '/users'], [u.name || u.email]]} />
+      <Crumbs items={[['الحسابات', '/users'], [u.name || u.email]]} />
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-extrabold text-gold-200">{u.name || 'من غير اسم'}</h1>
         <Badge tone={states[st].tone}>{states[st].label}</Badge>
+        {u.account.type === 'nursery' && <Badge tone="blue">🏫 {u.account.org_name || 'حضانة'}</Badge>}
         {u.is_admin && <Badge tone="blue">أدمن</Badge>}
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <Profile u={u} />
         <Subscription u={u} />
-        <Card title="⭐ تقدّم الطفل">
+        <AccountCard key={JSON.stringify(u.account)} f={u} />
+        <Card title="⭐ تقدّم الحساب كله">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ['نجمة', u.stats.stars],
@@ -96,6 +98,10 @@ export default function UserPage() {
             </ul>
           )}
         </Card>
+      </div>
+      <div className="mt-5 space-y-5">
+        <ChildrenCard f={u} />
+        <TicketsCard f={u} />
       </div>
       <AdminRole u={u} />
       <Danger u={u} />

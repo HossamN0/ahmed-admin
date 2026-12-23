@@ -17,6 +17,7 @@ export const nav: NavGroup[] = [
     items: [
       { to: '/lessons', label: 'الدروس والأسئلة', icon: '🧩', ready: true },
       { to: '/stories', label: 'القصص', icon: '📖', ready: true },
+      { to: '/worksheets', label: 'أوراق العمل', icon: '🖨️', ready: true },
     ],
   },
   {
@@ -32,7 +33,9 @@ export const nav: NavGroup[] = [
   {
     title: 'الناس والفلوس',
     items: [
-      { to: '/users', label: 'أولياء الأمور والاشتراكات', icon: '👨‍👩‍👧', ready: true },
+      { to: '/users', label: 'الحسابات والأطفال', icon: '👨‍👩‍👧', ready: true },
+      { to: '/users?t=nursery', label: 'الحضانات', icon: '🏫', ready: true },
+      { to: '/support', label: 'رسايل الدعم', icon: '💬', ready: true },
       { to: '/plans', label: 'الخطط والأسعار', icon: '💳', ready: true },
     ],
   },
@@ -40,7 +43,7 @@ export const nav: NavGroup[] = [
     title: 'إعدادات',
     items: [
       { to: '/rewards', label: 'الأوسمة والمستويات', icon: '🏅', ready: true },
-      { to: '/legal', label: 'الشروط والخصوصية', icon: '⚖️', ready: true },
+      { to: '/legal', label: 'الشروط والخصوصية والاسترداد', icon: '⚖️', ready: true },
       { to: '/log', label: 'سجل التعديلات', icon: '📜', ready: true },
     ],
   },

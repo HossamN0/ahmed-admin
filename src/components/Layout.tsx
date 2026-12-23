@@ -6,9 +6,13 @@ import { logout } from '../lib/auth'
 const SITE = import.meta.env.VITE_SITE_URL as string | undefined
 
 // الهيكل: قايمة على اليمين + المحتوى
+// عنصرين ليهم نفس الصفحة وبيفرق بينهم الـ query (زي الحسابات والحضانات)
+const sameQuery = (to: string, search: string) => (to.includes('?') ? search.includes(to.split('?')[1]) : !/[?&]t=/.test(search))
+
 export default function Layout({ email }: { email?: string }) {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
+  const loc = useLocation()
+  const { pathname } = loc
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
     setLastPath(pathname)
@@ -42,7 +46,7 @@ export default function Layout({ email }: { email?: string }) {
                   end={it.to === '/' || it.to === '/fun'}
                   className={({ isActive }) =>
                     `flex items-center gap-2 rounded-xl px-3 py-2 font-bold transition ${
-                      isActive ? 'btn-gold' : it.ready ? 'text-gold-100 hover:bg-white/5' : 'text-white/40 hover:bg-white/5'
+                      isActive && sameQuery(it.to, loc.search) ? 'btn-gold' : it.ready ? 'text-gold-100 hover:bg-white/5' : 'text-white/40 hover:bg-white/5'
                     }`
                   }
                 >
