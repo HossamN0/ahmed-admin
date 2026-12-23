@@ -17,6 +17,7 @@ const blocks: Record<string, { name: string; icon: string; page?: string; labels
   subscribe: { name: 'الاشتراك والدفع', icon: '💳', page: '/subscribe' },
   auth: { name: 'الدخول والتسجيل', icon: '🔐', page: '/login' },
   account: { name: 'حسابي', icon: '👤', page: '/account' },
+  kids: { name: 'اختيار الطفل وإضافة طفل', icon: '🧒', page: '/kids', labels: { title: 'العنوان', subtitle: 'السطر اللي تحت العنوان', first_title: 'عنوان أول مرة (مفيش أطفال)', first_body: 'كلام أول مرة', add: 'زرار إضافة طفل', add_title: 'عنوان فورم الإضافة', edit_title: 'عنوان فورم التعديل', name_label: 'خانة الاسم', age_label: 'خانة العمر', avatar_label: 'عنوان الأشكال', color_label: 'عنوان الألوان', save: 'زرار الحفظ', cancel: 'زرار الإلغاء', limit_note: 'ملاحظة الحد ({n} = العدد)', parent_link: 'لينك منطقة ولي الأمر', stars: 'كلمة نجمة', switch: 'غيّر الطفل', avatars: 'الأشكال (إيموجي)', colors: 'الألوان' } },
   legal: { name: 'الشروط والخصوصية (الكلام الثابت)', icon: '⚖️', page: '/terms' },
   nav: { name: 'القايمة اللي فوق والشريط اللي تحت', icon: '🧭', page: '/', labels: { header: 'لينكات القايمة اللي فوق', bottom: 'أزرار الشريط اللي تحت (موبايل)', register: 'زرار "سجّل الآن"', back: 'زرار الرجوع', account: 'لينك حسابي', logout: 'زرار الخروج' } },
 }
