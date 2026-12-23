@@ -7,11 +7,12 @@ import { legalFields } from '../../schemas/settings'
 const pages = [
   ['terms', '📜 الشروط والأحكام'],
   ['privacy', '🔒 سياسة الخصوصية'],
+  ['refund', '💸 الاسترداد والإلغاء'],
 ] as const
 
 export default function LegalPage() {
   const [sp, setSp] = useSearchParams()
-  const slug = sp.get('p') === 'privacy' ? 'privacy' : 'terms'
+  const slug = sp.get('p') === 'privacy' ? 'privacy' : sp.get('p') === 'refund' ? 'refund' : 'terms'
   const q = useRow('legal_pages', 'slug', slug)
   return (
     <>
