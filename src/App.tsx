@@ -23,6 +23,7 @@ import UserPage from './pages/users/UserPage'
 import LogPage from './pages/LogPage'
 import WorksheetsPage, { WorksheetPage } from './pages/worksheets/WorksheetsPage'
 import TicketsPage from './pages/support/TicketsPage'
+import ReferralsPage from './pages/referrals/ReferralsPage'
 import ShopPage, { MilestonePage, ShopItemPage } from './pages/shop/ShopPage'
 import PlansPage, { PlanPage } from './pages/settings/PlansPage'
 import RewardsPage, { BadgePage, LevelPage } from './pages/settings/RewardsPage'
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="worksheets" element={<WorksheetsPage />} />
           <Route path="worksheets/:id" element={<WorksheetPage />} />
           <Route path="support" element={<TicketsPage />} />
+          <Route path="referrals" element={<ReferralsPage />} />
           <Route path="shop" element={<ShopPage />} />
           <Route path="shop/milestones/:id" element={<MilestonePage />} />
           <Route path="shop/:slug" element={<ShopItemPage />} />

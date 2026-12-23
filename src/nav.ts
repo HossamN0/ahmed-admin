@@ -36,6 +36,7 @@ export const nav: NavGroup[] = [
       { to: '/users', label: 'الحسابات والأطفال', icon: '👨‍👩‍👧', ready: true },
       { to: '/users?t=nursery', label: 'الحضانات', icon: '🏫', ready: true },
       { to: '/support', label: 'رسايل الدعم', icon: '💬', ready: true },
+      { to: '/referrals', label: 'ادعي صاحبك', icon: '🎁', ready: true },
       { to: '/plans', label: 'الخطط والأسعار', icon: '💳', ready: true },
     ],
   },
